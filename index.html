@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Webmap</title>
+
+    <!-- MapLibre GL JS (CDN) -->
+    <link
+      href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+    <!-- Supabase JS (CDN) -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div id="controls">
+      <h3 style="margin-top: 0; margin-bottom: 8px;">Layer Controls</h3>
+      <label>
+        <input type="checkbox" id="toggleStatic" checked />
+        Static GeoJSON
+      </label>
+
+      <label>
+        <input type="checkbox" id="toggleWms" checked />
+        External WMS
+      </label>
+
+      <label>
+        <input type="checkbox" id="toggleSupabase" checked />
+        Supabase layer
+      </label>
+      
+      <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #ddd;">
+        <small style="color: #666;">
+          <strong>Tip:</strong> Right-click on the map to perform a spatial query (find points within 1km)
+        </small>
+      </div>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
