@@ -217,6 +217,9 @@ map.on("load", async () => {
 
   // Legger bare til laget hvis vi lastet dataene vellykket
   if (supaGeoJson) {
+    // Lagrer originale skoledata for romlig filtrering
+    window._originalSchoolData = supaGeoJson;
+
     // Legger til Supabase-dataene som en kilde
     map.addSource("supabase-source", {
       type: "geojson",
@@ -286,4 +289,98 @@ document.getElementById("toggleSupabase").addEventListener("change", (e) => {
   setLayerVisibility("supabase-layer", e.target.checked);
 });
 
+// ============================================
+// SEKSJON 6: ROMLIG FILTRERING
+// ============================================
+// Filtrerer kafeer basert på avstand fra kartets sentrum
+// Bruker Haversine-formelen for å beregne avstand mellom to koordinater
 
+/**
+ * Beregner avstanden mellom to geografiske punkter (i kilometer)
+ * Bruker Haversine-formelen for nøyaktig avstandsberegning på jordoverflaten
+ * @param {number} lat1 - Breddegrad punkt 1
+ * @param {number} lon1 - Lengdegrad punkt 1
+ * @param {number} lat2 - Breddegrad punkt 2
+ * @param {number} lon2 - Lengdegrad punkt 2
+ * @returns {number} Avstand i kilometer
+ */
+function haversineDistance(lat1, lon1, lat2, lon2) {
+  const R = 6371; // Jordens radius i kilometer
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos((lat1 * Math.PI) / 180) *
+    Math.cos((lat2 * Math.PI) / 180) *
+    Math.sin(dLon / 2) *
+    Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+/**
+ * Oppdaterer filteret på kafé-laget basert på valgt radius
+ * Viser kun kafeer som er innenfor den angitte avstanden fra kartets sentrum
+ */
+function updateRadiusFilter() {
+  // Henter valgt radius fra slideren
+  const radiusKm = parseInt(document.getElementById("radiusSlider").value);
+
+  // Oppdaterer etiketten som viser valgt radius
+  document.getElementById("radiusLabel").innerHTML =
+    `Vis innenfor: <strong>${radiusKm} km</strong> fra kartsentrum`;
+
+  // Henter kartets nåværende sentrum
+  const center = map.getCenter();
+  const centerLng = center.lng;
+  const centerLat = center.lat;
+
+  // Filtrerer kafeer (statisk GeoJSON-lag)
+  if (window._originalCafeData) {
+    const cafeSource = map.getSource("static-source");
+    if (cafeSource) {
+      const filteredCafes = window._originalCafeData.features.filter((feature) => {
+        const coords = feature.geometry.coordinates; // [lng, lat]
+        const distance = haversineDistance(centerLat, centerLng, coords[1], coords[0]);
+        return distance <= radiusKm;
+      });
+      cafeSource.setData({
+        type: "FeatureCollection",
+        features: filteredCafes,
+      });
+    }
+  }
+
+  // Filtrerer skoler (Supabase-lag)
+  if (window._originalSchoolData) {
+    const schoolSource = map.getSource("supabase-source");
+    if (schoolSource) {
+      const filteredSchools = window._originalSchoolData.features.filter((feature) => {
+        const coords = feature.geometry.coordinates; // [lng, lat]
+        const distance = haversineDistance(centerLat, centerLng, coords[1], coords[0]);
+        return distance <= radiusKm;
+      });
+      schoolSource.setData({
+        type: "FeatureCollection",
+        features: filteredSchools,
+      });
+    }
+  }
+}
+
+// Laster og lagrer de originale kafédataene for filtrering
+fetch("data/static.geojson")
+  .then((res) => res.json())
+  .then((data) => {
+    window._originalCafeData = data;
+  });
+
+// Kobler radius-slideren til filterfunksjonen
+document.getElementById("radiusSlider").addEventListener("input", () => {
+  updateRadiusFilter();
+});
+
+// Oppdaterer filteret når kartet flyttes (nytt sentrum)
+map.on("moveend", () => {
+  updateRadiusFilter();
+});

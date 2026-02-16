@@ -53,6 +53,14 @@
       Skoler (Supabase)
     </label>
 
+    <!-- Romlig filtrering: Vis kun kafeer innenfor en viss avstand fra kartets sentrum -->
+    <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #ddd;">
+      <label for="radiusSlider" style="display: block; margin-bottom: 4px;">
+        <strong>Romlig filter:</strong>
+      </label>
+      <input type="range" id="radiusSlider" min="1" max="10" value="10" style="width: 100%;" />
+      <small id="radiusLabel">Vis innenfor: <strong>10 km</strong> fra kartsentrum</small>
+    </div>
 
   </div>
 
