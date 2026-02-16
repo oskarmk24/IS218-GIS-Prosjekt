@@ -117,41 +117,6 @@ async function loadSupabaseGeoJSON() {
   };
 }
 
-/**
- * Utfører en romlig spørring for å finne punkter innenfor en viss radius fra et sted
- * Dette bruker PostGIS-funksjoner i Supabase for å gjøre geografiske beregninger
- * 
- * @param {number} centerLng - Lengdegraden til senterpunktet
- * @param {number} centerLat - Breddegraden til senterpunktet
- * @param {number} radiusMeters - Søkeradius i meter (standard: 1000m = 1km)
- * @returns {Array|null} Array med funnede punkter, eller null hvis det er en feil
- */
-async function performSpatialQuery(centerLng, centerLat, radiusMeters = 1000) {
-  try {
-    // Kaller en PostGIS-funksjon i Supabase som heter "get_points_within_radius"
-    // Denne funksjonen bruker geografiske beregninger for å finne punkter innenfor radiusen
-    // RPC = Remote Procedure Call (kalle en databasefunksjon)
-    const { data, error } = await supabaseClient.rpc("get_points_within_radius", {
-      center_lng: centerLng, // Lengdegrad til søkesenter
-      center_lat: centerLat, // Breddegrad til søkesenter
-      radius_meters: radiusMeters, // Hvor langt å søke (i meter)
-    });
-
-    // Sjekker om det var en feil
-    if (error) {
-      console.log("Spatial query error:", error);
-      return null; // Returner null for å indikere feil
-    }
-
-    // Returnerer resultatene (array med funnede punkter)
-    return data;
-  } catch (err) {
-    // Fanger eventuelle uventede feil
-    console.log("Spatial query exception:", err);
-    return null;
-  }
-}
-
 // ============================================
 // SEKSJON 4: LEGGER TIL DATALAG PÅ KARTET
 // ============================================
@@ -296,107 +261,7 @@ map.on("load", async () => {
     });
   }
 
-  // ==========================================
-  // LAG D: Romlig spørringsresultat-lag
-  // ==========================================
-  // Dette laget viser resultatene fra romlige spørringer (punkter funnet innenfor radius)
-  // Det starter tomt og fylles når brukere utfører romlige spørringer
 
-  // Oppretter en tom kilde for romlige spørringsresultater
-  map.addSource("spatial-query-source", {
-    type: "geojson",
-    data: {
-      type: "FeatureCollection",
-      features: [], // Start med ingen features (tomt)
-    },
-  });
-
-  // Legger til et lag for å vise spørringsresultatene
-  map.addLayer({
-    id: "spatial-query-layer",
-    type: "circle",
-    source: "spatial-query-source",
-    paint: {
-      "circle-radius": 8, // Større sirkler for å få resultatene til å skille seg ut
-      "circle-color": "#ff0000", // Rød farge for å indikere spørringsresultater
-      "circle-opacity": 0.7,
-      "circle-stroke-width": 2, // Tykkere kant
-      "circle-stroke-color": "#ffffff", // Hvit kant for kontrast
-    },
-  });
-
-  // Legger til klikkinteraksjon for romlige spørringsresultater
-  map.on("click", "spatial-query-layer", (e) => {
-    const props = e.features[0].properties;
-
-    // Viser popup med avstandsinformasjon
-    new maplibregl.Popup()
-      .setLngLat(e.lngLat)
-      .setHTML(
-        `<b>Spatial Query Result</b><br>
-         ${props.name ? props.name : "No name"}<br>
-         Distance: ${props.distance ? props.distance.toFixed(0) + "m" : "N/A"}`
-      )
-      .addTo(map);
-  });
-
-  // ==========================================
-  // INTERAKSJON: Romlig spørring ved høyreklikk
-  // ==========================================
-  // Når brukeren høyreklikker på kartet, utfør en romlig spørring
-  // for å finne alle punkter innenfor 1km fra det klikkede stedet
-
-  // Lytter etter høyreklikk-hendelser (contextmenu = høyreklikk)
-  map.on("contextmenu", async (e) => {
-    // Henter koordinatene hvor brukeren høyreklikket
-    const lng = e.lngLat.lng; // Lengdegrad
-    const lat = e.lngLat.lat; // Breddegrad
-    const radiusMeters = 1000; // Søkeradius: 1 kilometer
-
-    // Viser en lastemelding mens vi spørrer databasen
-    const popup = new maplibregl.Popup()
-      .setLngLat(e.lngLat)
-      .setHTML("Querying points within 1km...")
-      .addTo(map);
-
-    // Utfører den romlige spørringen
-    const results = await performSpatialQuery(lng, lat, radiusMeters);
-
-    // Sjekker om vi fant noen resultater
-    if (results && results.length > 0) {
-      // Konverterer databasesresultatene til GeoJSON-format
-      const features = results.map((row) => ({
-        type: "Feature",
-        geometry: row.geometry, // Den geografiske plasseringen
-        properties: {
-          name: row.name || "Unnamed", // Bruk "Unnamed" hvis navn mangler
-          category: row.category || "N/A",
-          distance: row.distance || null, // Avstand fra spørringspunktet
-        },
-      }));
-
-      // Oppdaterer det romlige spørringslaget med de nye resultatene
-      // Dette vil vise alle funnede punkter på kartet
-      map.getSource("spatial-query-source").setData({
-        type: "FeatureCollection",
-        features: features,
-      });
-
-      // Oppdaterer popup-en for å vise resultatene
-      popup.setHTML(
-        `<b>Spatial Query Results</b><br>
-         Found ${results.length} point(s) within ${radiusMeters}m<br>
-         <small>Right-click again to query a new location</small>`
-      );
-    } else {
-      // Ingen resultater funnet
-      popup.setHTML(
-        `<b>No Results</b><br>
-         No points found within ${radiusMeters}m<br>
-         <small>Right-click again to query a new location</small>`
-      );
-    }
-  });
 });
 
 // ============================================

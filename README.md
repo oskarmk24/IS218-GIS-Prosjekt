@@ -2,7 +2,7 @@
 
 ## Prosjektnavn & TLDR
 
-Dette kartet visualiserer geografiske steder fra flere datakilder med interaktive funksjoner for utforskning og analyse. Systemet løser behovet for å kombinere statiske GeoJSON-data, eksterne WMS-tjenester og dynamiske PostGIS-spørringer i én interaktiv webkartløsning. Brukere kan utføre romlige spørringer ved å høyreklikke på kartet for å finne punkter innenfor en spesifisert radius.
+Dette kartet visualiserer kafeer og skoler i Bergen fra flere datakilder med interaktive funksjoner for utforskning og analyse. Systemet kombinerer statiske GeoJSON-data (kafeer fra OpenStreetMap), et eksternt WMS-lag (topografisk kart fra GeoNorge) og dynamiske PostGIS-spørringer (skoler fra Supabase) i én interaktiv webkartløsning.
 
 ## Demo av system
 
@@ -19,16 +19,16 @@ _Demo video/GIF kommer her (ikke implementert)_
 
 | Datasett | Kilde | Format | Bearbeiding |
 |----------|-------|--------|-------------|
-| Static GeoJSON | Lokal fil (ekstrahert via QGIS/Overture) | GeoJSON | Lastes direkte fra `data/static.geojson`. Inneholder punkter med attributter som `name` og `category`. |
+| Kafeer (GeoJSON) | OpenStreetMap via QuickOSM (QGIS) | GeoJSON | Hentet med QuickOSM-plugin i QGIS (`amenity=cafe` i Bergen). Eksportert som GeoJSON (EPSG:4326). Inneholder attributter som `name`, `amenity`, `cuisine` og `opening_hours`. Lastes fra `data/static.geojson`. |
 | Topografisk kart (WMS) | GeoNorge (`wms.geonorge.no`) | WMS (Web Map Service) | Ekstern OGC WMS-tjeneste som leverer topografiske kartbilder. Lastes som rasterlag med semi-transparent overlay. |
-| Places (PostGIS) | Supabase database | GeoJSON (via PostGIS) | Dynamisk hentet fra Supabase via `places_geojson` view. Data inneholder `id`, `name`, `category` og `geometry` (GeoJSON). |
+| Skoler (PostGIS) | OpenStreetMap via QuickOSM (QGIS) → Supabase | GeoJSON (via PostGIS) | Skoledata hentet fra OSM, importert til Supabase med PostGIS. Dynamisk hentet via `places_geojson` view. Data inneholder `id`, `name`, `category` og `geometry`. |
 | Spatial Query Results | Supabase PostGIS RPC | GeoJSON | Resultater fra romlige spørringer via `get_points_within_radius` funksjon. Beregner avstand og returnerer punkter innenfor spesifisert radius (standard 1km). |
 
 ## Arkitekturskisse
 
 ```
 ┌─────────────────┐
-│  Static GeoJSON │
+│  Kafeer (GeoJSON)│
 │  (data/static.  │
 │   geojson)      │
 └────────┬────────┘
@@ -69,9 +69,9 @@ _Demo video/GIF kommer her (ikke implementert)_
 ```
 
 **Datastrøm:**
-1. Statisk GeoJSON lastes direkte fra filsystemet ved kartinitialisering
+1. Kafé-data (GeoJSON fra OpenStreetMap) lastes direkte fra filsystemet ved kartinitialisering
 2. WMS-tjeneste fra GeoNorge lastes som rasterlag via tile-requests
-3. Supabase-data hentes dynamisk via JavaScript-klient og konverteres til GeoJSON
+3. Skoledata hentes dynamisk fra Supabase via JavaScript-klient og konverteres til GeoJSON
 4. Romlige spørringer utføres via PostGIS RPC-funksjoner i Supabase
 5. Alle lag vises i MapLibre GL JS med datadrevet styling basert på attributter
 6. Brukerinteraksjoner (klikk, høyreklikk) trigger popups og spørringer
@@ -104,18 +104,18 @@ Dette er hjernen i applikasjonen og kjører i fire hovedsteg:
 #### Steg 2: Laglasting (når kartet er ferdig lastet)
 Fire lag legges til på kartet:
 
-**Lag A: Statisk GeoJSON**
-- Leser `data/static.geojson` fra lokalt filsystem
-- Viser punkter som sirkler med farger basert på kategori
+**Lag A: Kafeer (GeoJSON)**
+- Leser `data/static.geojson` fra lokalt filsystem (kafeer fra OpenStreetMap)
+- Viser punkter som sirkler med farger basert på `cuisine`-attributt
 
 **Lag B: WMS (GeoNorge)**
 - Henter topografisk kart fra GeoNorge via WMS-tjeneste
 - Fungerer som bakgrunnskart med semi-transparent overlay
 
-**Lag C: Supabase PostGIS**
-- Henter geografiske data dynamisk fra Supabase-databasen
+**Lag C: Skoler (Supabase PostGIS)**
+- Henter skoledata dynamisk fra Supabase-databasen
 - Konverterer PostGIS-data til GeoJSON-format
-- Viser punkter med kategoribasert styling
+- Viser skoler med kategoribasert styling
 
 **Lag D: Romlig spørring (tomt til å begynne med)**
 - Viser resultater fra romlige spørringer
@@ -143,9 +143,9 @@ Fire lag legges til på kartet:
 2. JavaScript starter → Kobler til Supabase-database
 3. Kart opprettes → Viser Bergen som startposisjon
 4. Lag lastes:
-   ├─ Statisk fil (fra data/static.geojson)
-   ├─ WMS (fra GeoNorge)
-   └─ Database (fra Supabase via PostGIS)
+   ├─ Kafeer (fra data/static.geojson)
+   ├─ Topografisk kart (fra GeoNorge WMS)
+   └─ Skoler (fra Supabase via PostGIS)
 5. Bruker interagerer:
    ├─ Klikk → Viser popup med info
    └─ Høyreklikk → Utfører romlig spørring
@@ -155,7 +155,7 @@ Fire lag legges til på kartet:
 - **`index.html`** = Ramme og oppsett (HTML-struktur + eksterne biblioteker)
 - **`main.js`** = Logikk og interaktivitet (kartoppsett, lag, spørringer)
 - **`style.css`** = Utseende (styling av kart og kontroller)
-- **`data/static.geojson`** = Lokal datakilde (statiske geografiske data)
-- **Supabase** = Database i skyen (PostGIS for geografiske spørringer)
+- **`data/static.geojson`** = Lokal datakilde (kafeer i Bergen fra OpenStreetMap)
+- **Supabase** = Database i skyen (skoler i Bergen via PostGIS)
 
 Alt samles i **MapLibre GL JS**, som rendrer kartet og håndterer alle brukerinteraksjoner.
