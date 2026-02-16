@@ -6,7 +6,7 @@ Dette kartet visualiserer kafeer og skoler i Bergen fra flere datakilder med int
 
 ## Demo av system
 
-_Demo video/GIF kommer her (ikke implementert)_
+![Demo av webkart-applikasjonen](GIS%20oppgave%201%20demo.gif)
 
 ## Teknisk Stack
 
@@ -75,6 +75,17 @@ _Demo video/GIF kommer her (ikke implementert)_
 4. Romlige spørringer utføres via PostGIS RPC-funksjoner i Supabase
 5. Alle lag vises i MapLibre GL JS med datadrevet styling basert på attributter
 6. Brukerinteraksjoner (klikk, høyreklikk) trigger popups og spørringer
+
+## Datadrevet styling
+
+Prosjektet bruker **datadrevet styling** i MapLibre GL JS. Dette betyr at utseendet til hvert kartelement (farge, størrelse osv.) bestemmes av elementets egne dataattributter, i stedet for at alle punkter ser like ut.
+
+### Brukt i prosjektet
+
+| Lag | Attributt | Eksempel | Resultat |
+|-----|-----------|----------|----------|
+| Kafeer (GeoJSON) | `cuisine` | `"coffee_shop"` → brun, `"ice_cream"` → rosa | Hver kafé får farge etter type |
+| Skoler (Supabase) | `category` | `"school"` → lilla, `"hospital"` → oransje | Hvert sted får farge etter kategori |
 
 ## Refleksjon
 
