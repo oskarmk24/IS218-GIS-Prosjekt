@@ -1,80 +1,74 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <!-- Grunnleggende HTML-metadata -->
-    <meta charset="utf-8" />
-    <!-- Gjør siden responsiv på mobile enheter -->
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Webmap</title>
 
-    <!-- 
+<head>
+  <!-- Grunnleggende HTML-metadata -->
+  <meta charset="utf-8" />
+  <!-- Gjør siden responsiv på mobile enheter -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webmap</title>
+
+  <!-- 
       MapLibre GL JS - Kartbiblioteket vi bruker for å vise interaktive kart
       Dette laster både CSS (for styling) og JavaScript (for funksjonalitet)
       Versjon 4.7.1 fra CDN (Content Delivery Network)
     -->
-    <link
-      href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
-      rel="stylesheet"
-    />
-    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 
-    <!-- 
+  <!-- 
       Supabase JS - JavaScript-klientbibliotek for å koble til Supabase-databasen
       Dette lar oss hente geografiske data fra vår PostGIS-database
     -->
-    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 
-    <!-- Vår egendefinerte CSS-fil for å style kartet og kontrollene -->
-    <link rel="stylesheet" href="style.css" />
-  </head>
+  <!-- Vår egendefinerte CSS-fil for å style kartet og kontrollene -->
+  <link rel="stylesheet" href="style.css" />
+</head>
 
-  <body>
-    <!-- 
+<body>
+  <!-- 
       Lag-kontrollpanel
       Dette er et flytende panel på venstre side av kartet hvor brukere kan
       skru forskjellige datalag av og på ved hjelp av avkrysningsbokser
     -->
-    <div id="controls">
-      <h3 style="margin-top: 0; margin-bottom: 8px;">Layer Controls</h3>
-      
-      <!-- Avkrysningsboks for å skru det statiske GeoJSON-laget av/på (fra lokal fil) -->
-      <label>
-        <input type="checkbox" id="toggleStatic" checked />
-        Static GeoJSON
-      </label>
+  <div id="controls">
+    <h3 style="margin-top: 0; margin-bottom: 8px;">Layer Controls</h3>
 
-      <!-- Avkrysningsboks for å skru det eksterne WMS-laget av/på (fra GeoNorge) -->
-      <label>
-        <input type="checkbox" id="toggleWms" checked />
-        External WMS
-      </label>
+    <!-- Avkrysningsboks for å skru kafé-laget av/på (fra lokal GeoJSON-fil) -->
+    <label>
+      <input type="checkbox" id="toggleStatic" checked />
+      Kafeer (GeoJSON)
+    </label>
 
-      <!-- Avkrysningsboks for å skru Supabase-laget av/på (fra database) -->
-      <label>
-        <input type="checkbox" id="toggleSupabase" checked />
-        Supabase layer
-      </label>
-      
-      <!-- Nyttig tips for brukere om romlig spørringsfunksjon -->
-      <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #ddd;">
-        <small style="color: #666;">
-          <strong>Tip:</strong> Right-click on the map to perform a spatial query (find points within 1km)
-        </small>
-      </div>
-    </div>
+    <!-- Avkrysningsboks for å skru det topografiske kartlaget av/på (fra GeoNorge) -->
+    <label>
+      <input type="checkbox" id="toggleWms" checked />
+      Topografisk kart (WMS)
+    </label>
 
-    <!-- 
+    <!-- Avkrysningsboks for å skru Supabase-laget av/på (fra database) -->
+    <label>
+      <input type="checkbox" id="toggleSupabase" checked />
+      Skoler (Supabase)
+    </label>
+
+
+  </div>
+
+  <!-- 
       Kartbeholderen
       Dette er hvor MapLibre GL JS vil rendre det interaktive kartet.
       Kartet vil fylle hele visningsområdet (100% høyde og bredde)
     -->
-    <div id="map"></div>
+  <div id="map"></div>
 
-    <!-- 
+  <!-- 
       Vår hoved-JavaScript-fil
       Dette skriptet inneholder all kartinitialisering, lagoppsett og interaktivitet
       Det kjører etter at HTML-en er lastet
     -->
-    <script src="main.js"></script>
-  </body>
+  <script src="main.js"></script>
+</body>
+
 </html>

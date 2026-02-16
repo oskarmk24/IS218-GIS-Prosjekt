@@ -59,7 +59,7 @@ function setLayerVisibility(layerId, isVisible) {
   // Konverterer boolsk verdi til MapLibre synlighetsverdi
   // "visible" betyr at laget vises, "none" betyr at det er skjult
   const visibility = isVisible ? "visible" : "none";
-  
+
   // Oppdaterer lagets synlighetsegenskap
   map.setLayoutProperty(layerId, "visibility", visibility);
 }
@@ -179,17 +179,20 @@ map.on("load", async () => {
     paint: {
       // Stylingegenskaper for sirklene
       "circle-radius": 6, // Størrelse på sirklene i piksler
-      
-      // DATADREVET STYLING: Farge endres basert på "category"-egenskapen
+
+      // DATADREVET STYLING: Farge endres basert på "cuisine"-egenskapen fra OSM
       // Dette er et MapLibre-uttrykk som fungerer som en switch/case-setning
       "circle-color": [
         "match", // Match-uttrykk (som switch/case)
-        ["get", "category"], // Hent "category"-egenskapen fra hver feature
-        "A", "#1f77b4", // Hvis kategori er "A", bruk blå farge
-        "B", "#d62728", // Hvis kategori er "B", bruk rød farge
-        "#2ca02c", // Standardfarge (grønn) for alle andre kategorier
+        ["get", "cuisine"], // Hent "cuisine"-egenskapen fra hver feature
+        "coffee_shop", "#8B4513", // Brun for kaffebarer
+        "coffee;cake", "#D2691E", // Lysere brun for kaffe og kake
+        "ice_cream", "#FF69B4", // Rosa for iskrem
+        "#ff7f0e", // Standardfarge (oransje) for kafeer uten spesifisert cuisine
       ],
-      "circle-opacity": 0.8, // Gjør sirklene litt gjennomsiktige (80% ugjennomsiktige)
+      "circle-opacity": 0.85,
+      "circle-stroke-width": 1, // Kantbredde for bedre synlighet
+      "circle-stroke-color": "#333", // Mørk kantfarge
     },
   });
 
@@ -203,9 +206,10 @@ map.on("load", async () => {
       .setLngLat(e.lngLat) // Plasser popup-en ved klikkstedet
       .setHTML(
         // HTML-innhold som skal vises i popup-en
-        `<b>Static GeoJSON</b><br>
-         ${props.name ? props.name : "No name"}<br>
-         ${props.category ? props.category : ""}`
+        `<b>${props.name ? props.name : "Ukjent kafé"}</b><br>
+         <i>${props.amenity ? props.amenity : ""}</i><br>
+         ${props.cuisine ? "Cuisine: " + props.cuisine + "<br>" : ""}
+         ${props.opening_hours ? "🕐 " + props.opening_hours : ""}`
       )
       .addTo(map); // Legg popup-en til kartet
   });
@@ -417,28 +421,4 @@ document.getElementById("toggleSupabase").addEventListener("change", (e) => {
   setLayerVisibility("supabase-layer", e.target.checked);
 });
 
-// ==========================================
-// DYNAMISK KONTROLL: Romlig spørringslag-toggle
-// ==========================================
-// Vi oppretter denne avkrysningsboksen dynamisk (ikke i HTML) fordi laget
-// opprettes i JavaScript
 
-// Henter kontrollbeholderen div
-const controlsDiv = document.getElementById("controls");
-
-// Oppretter et nytt etikettelement for avkrysningsboksen
-const spatialQueryLabel = document.createElement("label");
-
-// Setter HTML-innholdet til etiketten (inkluderer avkrysningsboksen)
-spatialQueryLabel.innerHTML = `
-  <input type="checkbox" id="toggleSpatialQuery" checked />
-  Spatial Query Results
-`;
-
-// Legger til etiketten i kontrollpanelet
-controlsDiv.appendChild(spatialQueryLabel);
-
-// Legger til event listener til den nyopprettede avkrysningsboksen
-document.getElementById("toggleSpatialQuery").addEventListener("change", (e) => {
-  setLayerVisibility("spatial-query-layer", e.target.checked);
-});
