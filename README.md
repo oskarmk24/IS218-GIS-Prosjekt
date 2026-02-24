@@ -26,46 +26,15 @@ Dette kartet visualiserer kafeer og skoler i Bergen fra flere datakilder med int
 
 ## Arkitekturskisse
 
-```
-┌─────────────────┐
-│  Kafeer (GeoJSON)│
-│  (data/static.  │
-│   geojson)      │
-└────────┬────────┘
-         │
-         ├─────────────────┐
-         │                 │
-┌────────▼────────┐   ┌───▼──────────────┐
-│                 │   │                  │
-│  MapLibre GL JS │   │  GeoNorge WMS    │
-│     (Map)       │   │  (OGC API)       │
-│                 │   │                  │
-└────────┬────────┘   └──────────────────┘
-         │
-         │
-┌────────▼────────┐
-│                 │
-│   Supabase      │
-│   (PostGIS)     │
-│                 │
-│  - places_geo-  │
-│    json view    │
-│  - get_points_  │
-│    within_radius│
-│    RPC          │
-│                 │
-└─────────────────┘
-         │
-         │
-┌────────▼────────┐
-│                 │
-│  Interaktivitet │
-│  - Popups       │
-│  - Layer Control│
-│  - Spatial Query│
-│  - Styling      │
-│                 │
-└─────────────────┘
+```mermaid
+flowchart TD
+    A["📁 Kafeer (GeoJSON)\ndata/static.geojson"] --> D["🗺️ MapLibre GL JS\n(Kartmotor)"]
+    B["🌐 GeoNorge WMS\n(OGC API)"] --> D
+    C["🗄️ Supabase PostGIS\n- places_geojson view\n- get_points_within_radius RPC"] --> D
+    D --> E["🖱️ Popups"]
+    D --> F["☑️ Layer Control"]
+    D --> G["📍 Romlig filtrering"]
+    D --> H["🎨 Datadrevet styling"]
 ```
 
 **Datastrøm:**
