@@ -1,8 +1,15 @@
 # IS218-GIS-Prosjekt
 
-## Prosjektnavn & TLDR
+## Gruppe 2
 
-Dette kartet visualiserer kafeer og skoler i Bergen fra flere datakilder med interaktive funksjoner. Fornålet er at systemet skal fungere som et grunnleggende system for å eventuelt kunne analysere økonomisk data av kafeer i forhold til hvor nærme de ligger skoler for å finne ut om det er et sammenheng. Systemet kombinerer statiske GeoJSON-data (kafeer fra OpenStreetMap), et WMS-lag (topografisk kart fra GeoNorge) og dynamiske PostGIS-spørringer (skoler fra Supabase).
+Oskar Kirkbride, Elise Fjeldstad, Emma Wolden, Helle Aanonsen, Karoline Aas-Mehren, Milana Dubkova.
+
+For denne oppgaven har vi valgt at hver av oss på gruppen skulle opprette hver sin løsning slik at vi alle kan lære av hverandre og forbedre våre egne versjoner. Etter å ha presentert prosjektene våres i et gruppemøte ble vi enige om at dette prosjektet skulle bli sendt inn som oppgavebesvarelsen. Dette er grunnen til at det kun er 1 contributor i dette prosjektet selv om alle har bidratt likt.
+
+
+## Beskrivelse og formål
+
+Prosjektet er et webkart som viser kafeer og skoler i Bergen fra flere datakilder med interaktive funksjoner. Formålet med systemet er å eventuelt kunne analysere økonomisk data av kafeer i forhold til hvor nærme de ligger skoler for å finne ut om det er et sammenheng. Systemet kombinerer statiske GeoJSON-data (kafeer fra OpenStreetMap), et WMS-lag (topografisk kart fra GeoNorge) og dynamiske PostGIS-spørringer (skoler fra Supabase).
 
 ## Demo av system
 
@@ -68,7 +75,7 @@ En forbedring av brukeropplevelsen kunne være å legge til en informasjonspanel
 ## Prosjektflyt
 
 ### Oversikt
-Prosjektet består av tre hovedfiler som samarbeider for å lage en interaktiv webkartløsning. Her er en enkel forklaring på hvordan alt henger sammen.
+Prosjektet består av tre hovedfiler som samarbeider for å lage en interaktiv webkartløsning.
 
 ### 1. Startpunkt: `index.html`
 - **Rolle:** HTML-rammen og oppsett
