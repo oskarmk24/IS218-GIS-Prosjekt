@@ -2,11 +2,13 @@
 
 ## Prosjektnavn & TLDR
 
-Dette kartet visualiserer kafeer og skoler i Bergen fra flere datakilder med interaktive funksjoner for utforskning og analyse. Systemet kombinerer statiske GeoJSON-data (kafeer fra OpenStreetMap), et eksternt WMS-lag (topografisk kart fra GeoNorge) og dynamiske PostGIS-spørringer (skoler fra Supabase) i én interaktiv webkartløsning.
+Dette kartet visualiserer kafeer og skoler i Bergen fra flere datakilder med interaktive funksjoner. Fornålet er at systemet skal fungere som et grunnleggende system for å eventuelt kunne analysere økonomisk data av kafeer i forhold til hvor nærme de ligger skoler for å finne ut om det er et sammenheng. Systemet kombinerer statiske GeoJSON-data (kafeer fra OpenStreetMap), et WMS-lag (topografisk kart fra GeoNorge) og dynamiske PostGIS-spørringer (skoler fra Supabase).
 
 ## Demo av system
 
 ![Demo av webkart-applikasjonen](GIS%20oppgave%201%20demo.gif)
+
+https://youtu.be/z-b0EQ2n3b8
 
 ## Teknisk Stack
 
@@ -38,12 +40,12 @@ flowchart TD
 ```
 
 **Datastrøm:**
-1. Kafé-data (GeoJSON fra OpenStreetMap) lastes direkte fra filsystemet ved kartinitialisering
-2. WMS-tjeneste fra GeoNorge lastes som rasterlag via tile-requests
+1. Kafé-data (GeoJSON fra OpenStreetMap) lastes direkte fra filsystemet ved initialisering
+2. WMS-tjeneste fra GeoNorge lastes som rasterlag (pikselbasert) via tile-requests
 3. Skoledata hentes dynamisk fra Supabase via JavaScript-klient og konverteres til GeoJSON
-4. Romlige spørringer utføres via PostGIS RPC-funksjoner i Supabase
-5. Alle lag vises i MapLibre GL JS med datadrevet styling basert på attributter
-6. Brukerinteraksjoner (klikk, høyreklikk) trigger popups og spørringer
+4. Romlige spørringer utføres via PostGIS Remote Procedure Calls i Supabase
+5. Alle lag vises i MapLibre med datadrevet styling basert på attributter
+6. Brukerinteraksjoner trigger popups og spørringer
 
 ## Datadrevet styling
 
@@ -58,7 +60,9 @@ Prosjektet bruker **datadrevet styling** i MapLibre GL JS. Dette betyr at utseen
 
 ## Refleksjon
 
-Nåværende løsning oppfyller alle minimumskrav, men flere forbedringer kunne gjøres. For eksempel kunne det være nyttig å legge til søkefunksjonalitet for å finne spesifikke steder ved navn eller kategori, i stedet for kun romlig spørring. Ytelsesoptimalisering kunne også vurderes ved å implementere clustering for områder med mange punkter, slik at kartet forblir responsivt selv med store datasett. En forbedring av brukeropplevelsen kunne være å legge til en informasjonspanel som viser statistikk over synlige objekter, eller mulighet for å eksportere spørringsresultater. Til slutt kunne det være verdifullt å legge til støtte for flere kartstiler eller et mørkt tema for bedre brukervennlighet i ulike lysforhold.
+Nåværende løsning oppfyller alle minimumskrav, men flere forbedringer kunne gjøres. For eksempel kunne det være nyttig å legge til søkefunksjonalitet for å finne spesifikke steder ved navn eller kategori.  
+
+En forbedring av brukeropplevelsen kunne være å legge til en informasjonspanel som viser statistikk over synlige objekter, eller mulighet for å eksportere spørringsresultater. Det kunne også være verdifullt å legge til støtte for flere kartstiler eller et mørkt tema for bedre brukervennlighet i ulike lysforhold.
 
 
 ## Prosjektflyt
@@ -74,7 +78,7 @@ Prosjektet består av tre hovedfiler som samarbeider for å lage en interaktiv w
   - Kobler til `main.js` som inneholder all logikken
 
 ### 2. Hovedlogikken: `main.js`
-Dette er hjernen i applikasjonen og kjører i fire hovedsteg:
+Hjernen i applikasjonen som kjører i fire hovedsteg:
 
 #### Steg 1: Initialisering
 - Kobler til Supabase-databasen med URL og API-nøkkel
@@ -90,21 +94,21 @@ Fire lag legges til på kartet:
 
 **Lag B: WMS (GeoNorge)**
 - Henter topografisk kart fra GeoNorge via WMS-tjeneste
-- Fungerer som bakgrunnskart med semi-transparent overlay
+- Fungerer som bakgrunnskart
 
 **Lag C: Skoler (Supabase PostGIS)**
 - Henter skoledata dynamisk fra Supabase-databasen
 - Konverterer PostGIS-data til GeoJSON-format
 - Viser skoler med kategoribasert styling
 
-**Lag D: Romlig spørring (tomt til å begynne med)**
-- Viser resultater fra romlige spørringer
-- Fylles når brukeren utfører spørringer
+**Lag D: Romlig filtrering**
+- Viser resultater fra romlige filtrering
+- Viser punkter innenfor valgt radius fra kartets sentrum
 
 #### Steg 3: Interaktivitet
 - **Klikk på punkter:** Viser popup med informasjon om det klikkede objektet
-- **Høyreklikk:** Utfører romlig spørring for å finne punkter innenfor 1 km radius
 - **Avkrysningsbokser:** Lar brukeren skru lag av/på individuelt
+- **Radius slider:** Lar brukeren justere radius for romlig filtrering
 
 #### Steg 4: Lagkontroller
 - Kobler HTML-avkrysningsbokser til synlighetsfunksjoner
@@ -128,7 +132,8 @@ Fire lag legges til på kartet:
    └─ Skoler (fra Supabase via PostGIS)
 5. Bruker interagerer:
    ├─ Klikk → Viser popup med info
-   └─ Høyreklikk → Utfører romlig spørring
+   └─ Slider → Justerer radius for romlig filtrering
+   └─ Avkrysningsbokser → Skru lag av/på individuelt
 ```
 
 ### Hvordan alt henger sammen
