@@ -30,7 +30,7 @@ Dette kartet visualiserer kafeer og skoler i Bergen fra flere datakilder med int
 flowchart TD
     A[" Kafeer (GeoJSON)"] --> D[" MapLibre GL"]
     B[" GeoNorge WMS"] --> D
-    C[" Supabase PostGIS\n- places_geojson view\n- get_points_within_radius RPC"] --> D
+    C[" Supabase "] --> D
     D --> E[" Popups"]
     D --> F[" Layer Control"]
     D --> G[" Romlig filtrering"]
