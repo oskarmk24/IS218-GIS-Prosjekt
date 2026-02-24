@@ -1,0 +1,64 @@
+/* 
+  ============================================
+  CSS-STILER FOR WEBKART-APPLIKASJONEN
+  ============================================
+  Denne filen inneholder alle stilreglene for kartgrensesnittet.
+*/
+
+/* 
+  Gjør HTML- og body-elementene ta opp full visningshøyde
+  Dette sikrer at kartet fyller hele nettleservinduet
+*/
+html,
+body {
+  height: 100%;
+  margin: 0;
+  /* Fjern standard nettlesermarginer */
+}
+
+/* 
+  Kartbeholder-styling
+  Kart-div-en vil ta opp 100% av visningshøyden
+  MapLibre GL JS vil rendre kartet inne i denne beholderen
+*/
+#map {
+  height: 100%;
+}
+
+/* 
+  Lag-kontrollpanel-styling
+  Dette lager et flytende kontrollpanel øverst til venstre på kartet
+*/
+#controls {
+  position: absolute;
+  /* Plasser det absolutt så det flyter over kartet */
+  z-index: 10;
+  /* Sørg for at det vises over kartet (høyere z-index = på toppen) */
+  top: 12px;
+  /* Avstand fra toppen av visningsområdet */
+  left: 12px;
+  /* Avstand fra venstre side av visningsområdet */
+  background: white;
+  /* Hvit bakgrunn */
+  padding: 10px;
+  /* Plass inne i panelet */
+  border-radius: 8px;
+  /* Avrundede hjørner */
+  font-family: system-ui, Arial, sans-serif;
+  /* Fontstyling */
+  font-size: 14px;
+  /* Tekststørrelse */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  /* Subtil skygge for dybde */
+}
+
+/* 
+  Styling for hver etikett i kontrollpanelet
+  Gjør at hver avkrysningsboks og etikett vises på sin egen linje
+*/
+#controls label {
+  display: block;
+  /* Hver etikett tar opp en full linje */
+  margin-bottom: 6px;
+  /* Plass mellom hver avkrysningsboks */
+}
