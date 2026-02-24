@@ -151,3 +151,16 @@ Fire lag legges til på kartet:
 - **Supabase** = Database i skyen (skoler i Bergen via PostGIS)
 
 Alt samles i **MapLibre GL JS**, som rendrer kartet og håndterer alle brukerinteraksjoner.
+
+## Deklarasjon av KI-bruk
+
+I dette prosjektet har følgende KI-verktøy blitt brukt som støtte i utviklingsprosessen:
+
+| Verktøy | Formål | Bearbeiding |
+|---------|--------|-------------|
+| Google Antigravity (Gemini) | Feilsøking av JavaScript-kode, forståelse av MapLibre GL JS og Supabase/PostGIS API-er, samt hjelp med strukturering av dokumentasjon | Alle KI-genererte forslag ble kritisk vurdert, tilpasset prosjektets behov, og testet manuelt før bruk |
+
+### Omfang og påvirkning
+KI ble brukt som et **støtteverktøy** og sparringpartner for å forstå tekniske konsepter, feilsøke kode og strukturere dokumentasjon. All kode og tekst er gjennomgått, bearbeidet og tilpasset av gruppemedlemmene. KI har **ikke** blitt brukt til å generere hele avsnitt, kapitler eller fullstendige kodeblokker som ble tatt i bruk uten bearbeiding.
+
+Faglige påstander og tekniske valg er basert på offisiell dokumentasjon fra [MapLibre](https://maplibre.org/maplibre-gl-js/docs/), [Supabase](https://supabase.com/docs) og [GeoNorge](https://www.geonorge.no/).
