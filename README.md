@@ -128,7 +128,7 @@ Fire lag legges til på kartet:
   - Styler kontrollpanelet som flyter over kartet
   - Definerer utseende på alle UI-elementer
 
-### Datastrøm (forenklet)
+### Datastrøm
 ```
 1. HTML lastes → Laster biblioteker (MapLibre, Supabase)
 2. JavaScript starter → Kobler til Supabase-database
