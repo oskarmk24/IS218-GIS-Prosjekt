@@ -33,7 +33,7 @@ const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const map = new maplibregl.Map({
   container: "map", // HTML-element-ID-en hvor kartet vil bli rendret
   style: "https://demotiles.maplibre.org/style.json", // Grunnkartstil (bakgrunnsfliser)
-  center: [5.32, 60.39], // Innledende kartmidte [lengdegrad, breddegrad] - Bergen, Norge
+  center: [7.99, 58.14], // Innledende kartmidte [lengdegrad, breddegrad] - Kristiansand, Agder
   zoom: 11, // Innledende zoomnivå (høyere tall = mer zoomet inn)
 });
 
@@ -75,11 +75,11 @@ function setLayerVisibility(layerId, isVisible) {
  */
 async function loadSupabaseGeoJSON() {
   // Spørre Supabase-databasen
-  // Velger fra en visning/tabell som heter "places_geojson"
-  // Denne visningen skal ha kolonnene: id, name, category og geometry (som GeoJSON)
+  // Velger fra visningen "tilfluktsrom_dekning_geojson" opprettet av SQL-skriptet
+  // Denne inneholder ferdig beregnet dekningsgrad for hvert rom
   const response = await supabaseClient
-    .from("places_geojson")
-    .select("id, name, category, geometry");
+    .from("tilfluktsrom_dekning_geojson")
+    .select("id, name, category, geometry, antall_plasser, befolkning_i_naeromraadet, dekningsgrad_prosent");
 
   // Sjekker om det var en feil med databasespørringen
   if (response.error) {
@@ -96,24 +96,24 @@ async function loadSupabaseGeoJSON() {
     const row = response.data[i]; // Hent den nåværende raden
 
     // Konverterer databaseraden til en GeoJSON Feature
-    // En Feature er et enkelt geografisk objekt med geometri og egenskaper
     features.push({
-      type: "Feature", // GeoJSON type-identifikator
-      geometry: row.geometry, // Den geografiske formen (punkt, linje, polygon) - allerede i GeoJSON-format
+      type: "Feature",
+      geometry: row.geometry,
       properties: {
-        // Tilleggsdata om denne featuren (attributter)
         id: row.id,
         name: row.name,
         category: row.category,
+        antall_plasser: row.antall_plasser,
+        befolkning_i_naeromraadet: row.befolkning_i_naeromraadet,
+        dekningsgrad_prosent: row.dekningsgrad_prosent,
       },
     });
   }
 
   // Returnerer en komplett GeoJSON FeatureCollection
-  // En FeatureCollection er en beholder som holder flere Features
   return {
     type: "FeatureCollection",
-    features: features, // Array med alle våre features
+    features: features,
   };
 }
 
@@ -125,39 +125,29 @@ async function loadSupabaseGeoJSON() {
 
 map.on("load", async () => {
   // ==========================================
-  // LAG A: Statisk GeoJSON-fil
+  // LAG A: Statisk GeoJSON-fil (Tilfluktsrom)
   // ==========================================
   // Dette laster en GeoJSON-fil fra ditt lokale filsystem
-  // Filen bør være i data/-mappen og inneholde geografiske features
 
   // Legger til datakilden (hvor dataene kommer fra)
   map.addSource("static-source", {
     type: "geojson", // Vi laster GeoJSON-format
-    data: "data/static.geojson", // Sti til GeoJSON-filen
+    data: "data/tilfluktsrom_4326.geojson", // Sti til GeoJSON-filen (konvertert til WGS84)
   });
 
   // Legger til et visuelt lag som viser dataene
   map.addLayer({
-    id: "static-layer", // Unik identifikator for dette laget
-    type: "circle", // Vis som sirkler (kan også være "fill", "line", "symbol", etc.)
-    source: "static-source", // Bruk datakilden vi nettopp opprettet
+    id: "static-layer", 
+    type: "circle", 
+    source: "static-source", 
     paint: {
-      // Stylingegenskaper for sirklene
       "circle-radius": 6, // Størrelse på sirklene i piksler
 
-      // DATADREVET STYLING: Farge endres basert på "cuisine"-egenskapen fra OSM
-      // Dette er et MapLibre-uttrykk som fungerer som en switch/case-setning
-      "circle-color": [
-        "match", // Match-uttrykk (som switch/case)
-        ["get", "cuisine"], // Hent "cuisine"-egenskapen fra hver feature
-        "coffee_shop", "#8B4513", // Brun for kaffebarer
-        "coffee;cake", "#D2691E", // Lysere brun for kaffe og kake
-        "ice_cream", "#FF69B4", // Rosa for iskrem
-        "#ff7f0e", // Standardfarge (oransje) for kafeer uten spesifisert cuisine
-      ],
+      // Fast farge for tilfluktsrom (blå)
+      "circle-color": "#1f78b4",
       "circle-opacity": 0.85,
       "circle-stroke-width": 1, // Kantbredde for bedre synlighet
-      "circle-stroke-color": "#333", // Mørk kantfarge
+      "circle-stroke-color": "#fff", // Hvit kant for kontrast
     },
   });
 
@@ -166,17 +156,15 @@ map.on("load", async () => {
     // Henter egenskapene (attributtene) til den klikkede featuren
     const props = e.features[0].properties;
 
-    // Oppretter og viser en popup med informasjon om den klikkede featuren
+    // Oppretter og viser en popup
     new maplibregl.Popup()
-      .setLngLat(e.lngLat) // Plasser popup-en ved klikkstedet
+      .setLngLat(e.lngLat) 
       .setHTML(
-        // HTML-innhold som skal vises i popup-en
-        `<b>${props.name ? props.name : "Ukjent kafé"}</b><br>
-         <i>${props.amenity ? props.amenity : ""}</i><br>
-         ${props.cuisine ? "Cuisine: " + props.cuisine + "<br>" : ""}
-         ${props.opening_hours ? "🕐 " + props.opening_hours : ""}`
+        `<b>Tilfluktsrom: ${props.romnr ? props.romnr : "Ukjent"}</b><br>
+         <i>${props.adresse ? props.adresse : "Ingen adresse"}</i><br>
+         Kapasitet: <b>${props.plasser ? props.plasser + " plasser" : "Ukjent"}</b>`
       )
-      .addTo(map); // Legg popup-en til kartet
+      .addTo(map); 
   });
 
   // ==========================================
@@ -232,14 +220,18 @@ map.on("load", async () => {
       type: "circle",
       source: "supabase-source",
       paint: {
-        "circle-radius": 7, // Litt større sirkler enn statisk lag
-        // DATADREVET STYLING: Forskjellige farger for forskjellige kategorier
+        "circle-radius": 8, // Litt større sirkler for bedre klikkbarhet
+        // DATADREVET STYLING FRA NOTEBOOK-LOGIKKEN:
+        // Farge basert på dekningsgrad (Plasser ift. befolkning)
+        // Rød: Lav dekning (< 50%)
+        // Gul: Middels dekning (50% - 100%)
+        // Grønn: God dekning (>= 100%)
         "circle-color": [
-          "match",
-          ["get", "category"], // Hent kategori-egenskapen
-          "school", "#9467bd", // Lilla for skoler
-          "hospital", "#ff7f0e", // Oransje for sykehus
-          "#17becf", // Standard cyan-farge for andre kategorier
+          "case",
+          ["==", ["typeof", ["get", "dekningsgrad_prosent"]], "null"], "#808080", // Grå hvis manglende data
+          ["<", ["get", "dekningsgrad_prosent"], 50], "#a50026", // Rød
+          ["<", ["get", "dekningsgrad_prosent"], 100], "#fdae61", // Gul
+          "#006837" // Grønn
         ],
         "circle-opacity": 0.85,
         "circle-stroke-width": 1, // Kantbredde
@@ -250,15 +242,19 @@ map.on("load", async () => {
     // Legger til klikkinteraksjon for Supabase-lag
     map.on("click", "supabase-layer", (e) => {
       const props = e.features[0].properties;
+      
+      const dekningsgrad = props.dekningsgrad_prosent ? props.dekningsgrad_prosent.toFixed(1) + "%" : "Ikke beregnet";
 
-      // Viser popup med mer detaljert informasjon
+      // Viser popup med detaljert informasjon om dekningsgrad
       new maplibregl.Popup()
         .setLngLat(e.lngLat)
         .setHTML(
-          `<b>Supabase PostGIS</b><br>
-           ${props.name ? props.name : "No name"}<br>
-           Category: ${props.category ? props.category : "N/A"}<br>
-           ID: ${props.id ? props.id : "N/A"}`
+          `<b>Tilfluktsrom: ${props.id ? props.id : "N/A"}</b><br>
+           ${props.name ? props.name : ""}<br>
+           <hr style="margin: 5px 0;">
+           Antall plasser: <b>${props.antall_plasser || "Ukjent"}</b><br>
+           Befolkning i nærheten (500m): <b>${props.befolkning_i_naeromraadet || "Ukjent"}</b><br>
+           Dekningsgrad: <b>${dekningsgrad}</b>`
         )
         .addTo(map);
     });
@@ -335,23 +331,23 @@ function updateRadiusFilter() {
   const centerLng = center.lng;
   const centerLat = center.lat;
 
-  // Filtrerer kafeer (statisk GeoJSON-lag)
-  if (window._originalCafeData) {
-    const cafeSource = map.getSource("static-source");
-    if (cafeSource) {
-      const filteredCafes = window._originalCafeData.features.filter((feature) => {
+  // Filtrerer tilfluktsrom (statisk GeoJSON-lag)
+  if (window._originalShelterData) {
+    const shelterSource = map.getSource("static-source");
+    if (shelterSource) {
+      const filteredShelters = window._originalShelterData.features.filter((feature) => {
         const coords = feature.geometry.coordinates; // [lng, lat]
         const distance = haversineDistance(centerLat, centerLng, coords[1], coords[0]);
         return distance <= radiusKm;
       });
-      cafeSource.setData({
+      shelterSource.setData({
         type: "FeatureCollection",
-        features: filteredCafes,
+        features: filteredShelters,
       });
     }
   }
 
-  // Filtrerer skoler (Supabase-lag)
+  // Filtrerer skoler/tilfluktsrom (Supabase-lag)
   if (window._originalSchoolData) {
     const schoolSource = map.getSource("supabase-source");
     if (schoolSource) {
@@ -368,11 +364,11 @@ function updateRadiusFilter() {
   }
 }
 
-// Laster og lagrer de originale kafédataene for filtrering
-fetch("data/static.geojson")
+// Laster og lagrer de originale tilfluktsromdataene for filtrering
+fetch("data/tilfluktsrom_4326.geojson")
   .then((res) => res.json())
   .then((data) => {
-    window._originalCafeData = data;
+    window._originalShelterData = data;
   });
 
 // Kobler radius-slideren til filterfunksjonen
@@ -439,8 +435,8 @@ async function queryNearbyPlaces(lng, lat, radiusM) {
   // Kaller Supabase RPC-funksjonen som bruker PostGIS ST_DWithin
   // Denne funksjonen må opprettes i Supabase SQL Editor (se README/dokumentasjon)
   const { data, error } = await supabaseClient.rpc("nearby_places", {
-    lng: lng,
-    lat: lat,
+    click_lng: lng,
+    click_lat: lat,
     radius_m: radiusM,
   });
 
@@ -457,11 +453,15 @@ async function queryNearbyPlaces(lng, lat, radiusM) {
     const row = data[i];
     features.push({
       type: "Feature",
-      geometry: typeof row.geometry === "string" ? JSON.parse(row.geometry) : row.geometry,
+      geometry: typeof row.geojson === "string" ? JSON.parse(row.geojson) : row.geojson,
       properties: {
         id: row.id,
         name: row.name,
         category: row.category,
+        distance_m: row.distance_m,
+        antall_plasser: row.antall_plasser,
+        befolkning_i_naeromraadet: row.befolkning_i_naeromraadet,
+        dekningsgrad_prosent: row.dekningsgrad_prosent,
       },
     });
   }
@@ -497,13 +497,16 @@ async function queryNearbyPlaces(lng, lat, radiusM) {
     // Popup ved klikk på et resultat
     map.on("click", "nearby-results-layer", (e) => {
       const props = e.features[0].properties;
+      const dekningsgrad = props.dekningsgrad_prosent ? Number(props.dekningsgrad_prosent).toFixed(1) + "%" : "Ukjent";
       new maplibregl.Popup()
         .setLngLat(e.lngLat)
         .setHTML(
-          `<b>Nærliggende sted</b><br>
-           ${props.name ? props.name : "Ukjent"}<br>
-           Kategori: ${props.category ? props.category : "N/A"}<br>
-           ID: ${props.id ? props.id : "N/A"}`
+          `<b>Tilfluktsrom: ${props.id || "N/A"}</b><br>
+           ${props.name ? props.name : ""}<br>
+           <hr style="margin: 5px 0;">
+           Antall plasser: <b>${props.antall_plasser || "Ukjent"}</b><br>
+           Dekningsgrad: <b>${dekningsgrad}</b><br>
+           Avstand fra klikk: <b>${Math.round(props.distance_m)} meter</b>`
         )
         .addTo(map);
     });

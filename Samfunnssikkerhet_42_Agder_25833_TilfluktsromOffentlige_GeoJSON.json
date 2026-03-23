@@ -1,0 +1,1182 @@
+{
+	"type" : "FeatureCollection",
+	"name" : "Tilfluktsrom",
+	"crs" : {
+		"type" : "name",
+		"properties" : {
+			"name" : "EPSG:25833"
+		}
+	},
+	"features" : [
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 87379.00137009745, 6466821.998722546 ]
+			},
+			"properties" : {
+				"lokalId" : "70d8c040-c1d8-4e66-bf0f-e0c39f1da969",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1688,
+				"plasser" : 136,
+				"adresse" : "BANEHEIVEIEN",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 83826.00148405496, 6467070.998651548 ]
+			},
+			"properties" : {
+				"lokalId" : "b9c06334-8b8b-4dd3-ae30-af23c6996154",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1707,
+				"plasser" : 195,
+				"adresse" : "BYDALSVEIEN 19",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 93727.00119616924, 6469958.99883655 ]
+			},
+			"properties" : {
+				"lokalId" : "f53c5cc9-c13f-4a4e-b139-3a085f13c498",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1740,
+				"plasser" : 65,
+				"adresse" : "FREDRIK FRANSSONSVEI 4",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 90881.00128313352, 6472180.998780556 ]
+			},
+			"properties" : {
+				"lokalId" : "fe5b029c-e39a-4505-b46f-17a38cc378c5",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1755,
+				"plasser" : 235,
+				"adresse" : "GROSTØLVEIEN 4 E",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 84368.00145506428, 6464031.998667541 ]
+			},
+			"properties" : {
+				"lokalId" : "f502357c-f185-4f2e-a3e2-4cfefd03b10a",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1756,
+				"plasser" : 500,
+				"adresse" : "GRÅGÅSVEIEN 43",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 86896.00138709106, 6467539.99871155 ]
+			},
+			"properties" : {
+				"lokalId" : "ef5bd822-a251-4c28-b0a3-83886d863d9b",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1776,
+				"plasser" : 170,
+				"adresse" : "RAVNEDALSVEIEN 34",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 93993.00118817267, 6469719.9988415465 ]
+			},
+			"properties" : {
+				"lokalId" : "c5711e9e-7ee0-44db-bdc8-a87efff94091",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1795,
+				"plasser" : 50,
+				"adresse" : "HÅNESVEIEN 61",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 89948.00129312772, 6466805.998771541 ]
+			},
+			"properties" : {
+				"lokalId" : "b54e2c99-fe96-401b-b150-d2f42294315b",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1799,
+				"plasser" : 390,
+				"adresse" : "INDUSTRIGATA  6",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 94310.00117717707, 6469092.998848545 ]
+			},
+			"properties" : {
+				"lokalId" : "2c1bd6f1-d4a7-4150-a23c-60b4e64fdb82",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1818,
+				"plasser" : 170,
+				"adresse" : "JORDBÆRVEIEN 2",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 85035.00143607165, 6464836.998679542 ]
+			},
+			"properties" : {
+				"lokalId" : "4d9b9aa5-4dd9-4407-bd28-29763b90113e",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1822,
+				"plasser" : 184,
+				"adresse" : "KARUSSVEIEN 7",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 85436.0014220766, 6464359.998688542 ]
+			},
+			"properties" : {
+				"lokalId" : "8206bca6-ba30-41da-b3f2-5c7c08b2ac5d",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1832,
+				"plasser" : 465,
+				"adresse" : "KIRSTEN FLAGSTADSVEI  30",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 88078.00134610629, 6466052.998737542 ]
+			},
+			"properties" : {
+				"lokalId" : "32abb649-1a49-4725-bd76-687996ca29c4",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1857,
+				"plasser" : 243,
+				"adresse" : "KONGENSGATE 2",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 87923.00135310373, 6466669.998733543 ]
+			},
+			"properties" : {
+				"lokalId" : "d1b5f58f-2ba6-4c67-87ff-0a4035634418",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1874,
+				"plasser" : 191,
+				"adresse" : "KRISTIAN 4. DES GATE 35-37",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 87670.0013381071, 6460051.998740525 ]
+			},
+			"properties" : {
+				"lokalId" : "52bd8d8d-8926-4964-af5b-c80a348638e4",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1890,
+				"plasser" : 120,
+				"adresse" : "LINDEBØSKOGEN",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 91275.0012631407, 6469579.998792549 ]
+			},
+			"properties" : {
+				"lokalId" : "bfc7d3f7-880c-4d54-9580-64a02fe25dc5",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1895,
+				"plasser" : 95,
+				"adresse" : "MAGNUS BARFOTSVEI 7",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 85812.00141907868, 6466921.998691548 ]
+			},
+			"properties" : {
+				"lokalId" : "0da160d0-5a01-45f4-bd23-dc905a7937f8",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1897,
+				"plasser" : 360,
+				"adresse" : "MALMVEIEN 4",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 87833.00135510263, 6466560.998731546 ]
+			},
+			"properties" : {
+				"lokalId" : "4813ef53-06fd-4ac4-abb6-b6a4596b4536",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1908,
+				"plasser" : 330,
+				"adresse" : "MARKENSGATE 42",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 87640.00133410806, 6458578.998741522 ]
+			},
+			"properties" : {
+				"lokalId" : "9a698d5e-d625-4361-b59d-f6d54fc5f7bb",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1919,
+				"plasser" : 200,
+				"adresse" : "MÆBØ",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 86655.0013920886, 6466835.998708546 ]
+			},
+			"properties" : {
+				"lokalId" : "b76d7e27-a256-4cc9-95fe-6a8c03653967",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1922,
+				"plasser" : 300,
+				"adresse" : "MØLLEVANNSVEIEN 50",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 92730.00120716263, 6464604.998826534 ]
+			},
+			"properties" : {
+				"lokalId" : "40bee8f7-38b7-4662-9cbb-06b078bfa19a",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1931,
+				"plasser" : 220,
+				"adresse" : "ODDERHEI 1",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 89256.00131911779, 6468580.998755551 ]
+			},
+			"properties" : {
+				"lokalId" : "b8f432c6-5a82-4e91-a640-8013bcb81cf2",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1938,
+				"plasser" : 230,
+				"adresse" : "PRESTHEIA 10",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 85946.00140908192, 6465252.998697541 ]
+			},
+			"properties" : {
+				"lokalId" : "8be7a923-d9e0-4ec7-b251-371cbade9e89",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1951,
+				"plasser" : 170,
+				"adresse" : "RØDSTRUPEVEIEN 17",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 96085.00112919812, 6468642.998879543 ]
+			},
+			"properties" : {
+				"lokalId" : "c59657ab-374b-402f-9e16-786f81e641f9",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1971,
+				"plasser" : 170,
+				"adresse" : "SKIBÅSEN 2",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 84493.00145706447, 6465608.998667544 ]
+			},
+			"properties" : {
+				"lokalId" : "0df86b8b-3fe7-471a-867b-7d4ebab3aedf",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 1998,
+				"plasser" : 70,
+				"adresse" : "SLETTHEIVEIEN 63 B",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 93255.00119916664, 6466831.99883254 ]
+			},
+			"properties" : {
+				"lokalId" : "282e168a-d00a-4438-b8d4-17e331cbfa2e",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2014,
+				"plasser" : 234,
+				"adresse" : "STRØMMEVEIEN 85-87",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 91843.00123615062, 6465937.9988085395 ]
+			},
+			"properties" : {
+				"lokalId" : "834e3b08-9f20-48a3-92b9-21f0555eab7c",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2057,
+				"plasser" : 130,
+				"adresse" : "VARDÅSVEIEN 115/117",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 93861.00118817191, 6468662.998840546 ]
+			},
+			"properties" : {
+				"lokalId" : "c30ec518-3f1d-4641-b642-cdf56ba1a474",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2082,
+				"plasser" : 150,
+				"adresse" : "VIGVOLLÅSEN 16",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 84800.00143307168, 6461773.998680535 ]
+			},
+			"properties" : {
+				"lokalId" : "9cf92046-ee3b-4717-8e02-7af82a85e99e",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2083,
+				"plasser" : 150,
+				"adresse" : "VOIE RINGVEI 108",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 88990.00132211595, 6467067.998753544 ]
+			},
+			"properties" : {
+				"lokalId" : "ad1a0093-ee99-452a-8f63-0a36b258d0f0",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2091,
+				"plasser" : 120,
+				"adresse" : "ØSTERVEIEN 30 B",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 87662.00133410818, 6458703.998742523 ]
+			},
+			"properties" : {
+				"lokalId" : "16d28726-0976-4f56-a398-d252864365e7",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2094,
+				"plasser" : 220,
+				"adresse" : "ØSTERØYA 8",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 89641.00130112446, 6466520.998766542 ]
+			},
+			"properties" : {
+				"lokalId" : "027c196a-d756-447c-b297-ef03436215f4",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2098,
+				"plasser" : 190,
+				"adresse" : "ØSTRE RINGVEI 8",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 88758.001327114, 6466568.998749543 ]
+			},
+			"properties" : {
+				"lokalId" : "f0ee556e-2772-4508-b3b6-6196a79b8a35",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2104,
+				"plasser" : 100,
+				"adresse" : "ØSTRE STRANDGATE 67",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 94109.00118417438, 6469442.998843546 ]
+			},
+			"properties" : {
+				"lokalId" : "38010314-50b5-41ef-a73c-7aa7f89985b3",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2108,
+				"plasser" : 360,
+				"adresse" : "ØVRE BRATTBAKKEN 1",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 76889.81714997819, 6462006.277112543 ]
+			},
+			"properties" : {
+				"lokalId" : "ae3ec82d-69cb-481e-b690-ee2d8bf0fc1c",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2127,
+				"plasser" : 235,
+				"adresse" : "TANGVALL",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 76889.81714997819, 6462006.277112543 ]
+			},
+			"properties" : {
+				"lokalId" : "370197d4-1b13-4962-b13e-9cc2aeb56e69",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2128,
+				"plasser" : 133,
+				"adresse" : "TANGVALL",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 88553.00138109789, 6480905.998720584 ]
+			},
+			"properties" : {
+				"lokalId" : "47859f15-591e-4d65-bb49-80492890948a",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2180,
+				"plasser" : 235,
+				"adresse" : "SKOLEVEGEN 9",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 87593.0014040881, 6478973.998705579 ]
+			},
+			"properties" : {
+				"lokalId" : "0b509923-c029-48bb-ba89-a006faff372e",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2183,
+				"plasser" : 75,
+				"adresse" : "Drivenesvegen 24",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 53781.00275671121, 6457318.997928553 ]
+			},
+			"properties" : {
+				"lokalId" : "4ace85b3-700a-4eb4-b838-77bebe3672cf",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2197,
+				"plasser" : 100,
+				"adresse" : "BURÅSVEIEN 59",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 55297.002668729285, 6456873.997974549 ]
+			},
+			"properties" : {
+				"lokalId" : "b5ba3115-606c-4d7e-81f8-85ba1c6cfe47",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2205,
+				"plasser" : 150,
+				"adresse" : "HOLBÆK ERIKSENSGATE 10",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 55925.00263073738, 6456301.997994547 ]
+			},
+			"properties" : {
+				"lokalId" : "76a8b6a2-2a21-4b32-befd-42d5c5ca9f2e",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2224,
+				"plasser" : 60,
+				"adresse" : "SOMMERKROVEIEN 18",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 57041.002573749865, 6456837.9980245475 ]
+			},
+			"properties" : {
+				"lokalId" : "41437829-b4f5-46e7-b329-ca26a4d6b34e",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2254,
+				"plasser" : 400,
+				"adresse" : "SELJEVEIEN 60",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 11203.006544198026, 6469229.9961976325 ]
+			},
+			"properties" : {
+				"lokalId" : "6d264d35-e6cc-4e5b-b6b3-6153d2e5f83c",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2286,
+				"plasser" : 30,
+				"adresse" : "STÅLESEN BYGG AS-AUTOHALLEN Vanse",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 10762.006946168782, 6490678.996051694 ]
+			},
+			"properties" : {
+				"lokalId" : "60a4cef5-e70f-4115-bd67-e4a02ab21fc0",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2293,
+				"plasser" : 100,
+				"adresse" : "SVEGESKOGEN 17",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 12217.006781184638, 6491991.996120697 ]
+			},
+			"properties" : {
+				"lokalId" : "bc97a885-da82-45b3-91ae-fa0647b5070d",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2306,
+				"plasser" : 220,
+				"adresse" : "Urgata 2",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 12396.006755186885, 6491819.996130695 ]
+			},
+			"properties" : {
+				"lokalId" : "03e075ec-0146-4c87-ba39-9dcd40e8439d",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2310,
+				"plasser" : 190,
+				"adresse" : "RAULIVEIEN 2",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 32829.00432945159, 6469792.997166609 ]
+			},
+			"properties" : {
+				"lokalId" : "20890d58-9fb1-4272-b5b6-6cadaefd462b",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 2344,
+				"plasser" : 35,
+				"adresse" : "ROSFJORD",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 135497.00046564022, 6496853.999386589 ]
+			},
+			"properties" : {
+				"lokalId" : "f1cd41a9-8534-4e1a-b5d2-0db81ba1b06d",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 5962,
+				"plasser" : 230,
+				"adresse" : "Gåsungen Barnehage - Gåsåsen 20",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 104162.00097727787, 6485940.998989584 ]
+			},
+			"properties" : {
+				"lokalId" : "56691a32-3403-44f1-a6bf-30a11d59ec73",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6056,
+				"plasser" : 35,
+				"adresse" : "Birkenes kommunehus - Smedens Kjerr 30",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 113207.00082836743, 6505674.999101632 ]
+			},
+			"properties" : {
+				"lokalId" : "3b4becbd-f05b-435b-bff9-24a754814174",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6074,
+				"plasser" : 20,
+				"adresse" : "Herefoss Skole - Torsbumoen 14",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 165166.00022397342, 6522731.999623644 ]
+			},
+			"properties" : {
+				"lokalId" : "d3ea95e5-2b35-4ab2-869e-787ffc878b25",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6157,
+				"plasser" : 240,
+				"adresse" : "Risør Idrettshall - Caspersens vei 25",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 165316.0002239748, 6523335.999624645 ]
+			},
+			"properties" : {
+				"lokalId" : "07b5a8a4-fb83-49ac-8ad6-6e469fe706de",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6160,
+				"plasser" : 470,
+				"adresse" : "Risør videregående skole - Sirisveien 8 Blokk A",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 132890.00049561082, 6494913.999360585 ]
+			},
+			"properties" : {
+				"lokalId" : "884e06db-917b-45d4-b5bf-b7af22cfcf0a",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6206,
+				"plasser" : 90,
+				"adresse" : "Bjorbekktunet - Off - Bjorbekk - Johan Landmarksve",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 133425.00049161556, 6496917.9993645875 ]
+			},
+			"properties" : {
+				"lokalId" : "5d01e1e7-220a-479b-b29d-93c7bb827803",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6207,
+				"plasser" : 26,
+				"adresse" : "Meny - Off - Stoa - Åsbieveien 2",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 133884.00048562116, 6496861.9993695915 ]
+			},
+			"properties" : {
+				"lokalId" : "bafc7727-7280-4bbd-bd46-fe6875333663",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6222,
+				"plasser" : 90,
+				"adresse" : "Idrettens Hus - Off - Kåre Eriksen A/S - Åsbievn 1",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 103034.00095928117, 6467659.998996531 ]
+			},
+			"properties" : {
+				"lokalId" : "d532329c-a628-4bd2-a843-5f594c2a8569",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6342,
+				"plasser" : 264,
+				"adresse" : "Høvågheimen Bo og aktivitetsenter - Høvåg",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 111733.00079637679, 6475640.999116547 ]
+			},
+			"properties" : {
+				"lokalId" : "4732cb36-40ed-4352-98d6-8be11840046d",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6356,
+				"plasser" : 28,
+				"adresse" : "Lillesand rådhus - Østregate 2",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 125114.00058752735, 6484760.999281563 ]
+			},
+			"properties" : {
+				"lokalId" : "f7fe488d-5fe9-4a60-ba68-09388d75be30",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6394,
+				"plasser" : 1300,
+				"adresse" : "Kulturhuset - Hestetorget,Storgaten 33",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 119332.00066446548, 6477029.999217543 ]
+			},
+			"properties" : {
+				"lokalId" : "da6a26ae-35e1-4563-98bf-dc15f9fd3a69",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6442,
+				"plasser" : 228,
+				"adresse" : "Eide Skole - Johan Markussens vei 90",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 125195.0005855289, 6484201.99928256 ]
+			},
+			"properties" : {
+				"lokalId" : "32c1a9cf-8b02-4892-92b1-bf08dcd25981",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6547,
+				"plasser" : 50,
+				"adresse" : "Oddensenteret (kjeller) - Vesterled 4",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 129407.0005535619, 6503649.9993136125 ]
+			},
+			"properties" : {
+				"lokalId" : "a99dd29d-efdb-4e11-a53c-b265e49eba57",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6720,
+				"plasser" : 400,
+				"adresse" : "Froland Idrettshall - Mjølhusmoen - Rislandsvn 10",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 147725.00035377173, 6514427.999490632 ]
+			},
+			"properties" : {
+				"lokalId" : "bfb39e1a-cf2d-426e-b8bd-287297b0268e",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6749,
+				"plasser" : 106,
+				"adresse" : "Dønnestadgården - Bibliotekveien 4",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 136600.0004526534, 6497011.99939759 ]
+			},
+			"properties" : {
+				"lokalId" : "17be225e-509f-480b-a861-462aa7fd3fe5",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6815,
+				"plasser" : 2400,
+				"adresse" : "Arendalstunnelen - Parkeringstunnell -Torvet/Barb",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 138149.00043667102, 6497889.999412589 ]
+			},
+			"properties" : {
+				"lokalId" : "29ecc8c9-06fc-43f4-9938-16ba01214b42",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 6819,
+				"plasser" : 1800,
+				"adresse" : "Birkenlundhallen - Kirkefjell 11",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 138055.00043766963, 6498155.999411589 ]
+			},
+			"properties" : {
+				"lokalId" : "c8db6a2a-fa84-4fb8-ab31-9f613d580e53",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 37879,
+				"plasser" : 120,
+				"adresse" : "Gullfakse Barnehage - Nordbødalen 12",
+				"objtype" : "Tilfluktsrom"
+			}
+		},
+		{
+			"type" : "Feature",
+			"geometry" : {
+				"type" : "Point",
+				"coordinates" : [ 56229.81680174061, 6456622.454214549 ]
+			},
+			"properties" : {
+				"lokalId" : "3e720735-783e-48bf-b6bb-568501ea077c",
+				"navnerom" : "https://data.geonorge.no/sosi/samfunnssikkerhet/tilfluktsrom",
+				"versjonId" : "20191001",
+				"datauttaksdato" : "2026-03-05T01:40:03",
+				"opphav" : "Direktoratet for samfunnssikkerhet og beredskap",
+				"romnr" : 48661,
+				"plasser" : 0,
+				"adresse" : "Mikkelsmyrveien 3B",
+				"objtype" : "Tilfluktsrom"
+			}
+		}
+	]
+}
