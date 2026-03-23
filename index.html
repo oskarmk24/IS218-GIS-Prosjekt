@@ -62,6 +62,17 @@
       <small id="radiusLabel">Vis innenfor: <strong>10 km</strong> fra kartsentrum</small>
     </div>
 
+    <!-- Klikk-basert romlig spørring med PostGIS ST_DWithin -->
+    <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #ddd;">
+      <label for="clickRadiusSlider" style="display: block; margin-bottom: 4px;">
+        <strong>Klikk-søk (PostGIS):</strong>
+      </label>
+      <small style="display: block; margin-bottom: 6px; color: #666;">Klikk i kartet for å finne steder i nærheten</small>
+      <input type="range" id="clickRadiusSlider" min="100" max="5000" value="1000" step="100" style="width: 100%;" />
+      <small id="clickRadiusLabel">Søkeradius: <strong>1000 m</strong></small>
+      <div id="clickResultInfo" class="click-result-info">Klikk i kartet for å søke</div>
+    </div>
+
   </div>
 
   <!-- 

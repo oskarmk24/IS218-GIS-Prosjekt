@@ -116,6 +116,7 @@ Fire lag legges til på kartet:
 - **Klikk på punkter:** Viser popup med informasjon om det klikkede objektet
 - **Avkrysningsbokser:** Lar brukeren skru lag av/på individuelt
 - **Radius slider:** Lar brukeren justere radius for romlig filtrering
+- **Klikk-søk (PostGIS):** Brukeren klikker i kartet → koordinatene sendes til en Supabase SQL-funksjon (`nearby_places`) som bruker `ST_DWithin` → steder innenfor valgt radius vises med rød markør. Søkeradius kan justeres med en slider (100–5000 m).
 
 #### Steg 4: Lagkontroller
 - Kobler HTML-avkrysningsbokser til synlighetsfunksjoner
@@ -139,7 +140,8 @@ Fire lag legges til på kartet:
    └─ Skoler (fra Supabase via PostGIS)
 5. Bruker interagerer:
    ├─ Klikk → Viser popup med info
-   └─ Slider → Justerer radius for romlig filtrering
+   ├─ Slider → Justerer radius for romlig filtrering
+   ├─ Klikk-søk → Finner steder innenfor valgt radius
    └─ Avkrysningsbokser → Skru lag av/på individuelt
 ```
 

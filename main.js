@@ -384,3 +384,209 @@ document.getElementById("radiusSlider").addEventListener("input", () => {
 map.on("moveend", () => {
   updateRadiusFilter();
 });
+
+// ============================================
+// SEKSJON 7: KLIKK-BASERT ROMLIG SPØRRING (PostGIS)
+// ============================================
+// Når brukeren klikker i kartet:
+// 1. Plasser en markør på klikkstedet
+// 2. Tegn en sirkel som viser søkeradiusen
+// 3. Send koordinatene til en Supabase SQL-funksjon (ST_DWithin)
+// 4. Vis resultatene på kartet med utheving
+
+// Variabel for å holde klikkmarkøren (slik at vi kan fjerne den når brukeren klikker et nytt sted)
+let clickMarker = null;
+
+/**
+ * Oppretter en GeoJSON-sirkel rundt et punkt
+ * Brukes for å visualisere søkeradiusen på kartet
+ * @param {Array} center - [lengdegrad, breddegrad]
+ * @param {number} radiusKm - Radius i kilometer
+ * @param {number} points - Antall punkter i sirkelen (for glatthet)
+ * @returns {Object} GeoJSON Polygon
+ */
+function createCircleGeoJSON(center, radiusKm, points = 64) {
+  const coords = [];
+  for (let i = 0; i < points; i++) {
+    const angle = (i / points) * 2 * Math.PI;
+    // Beregn offset i grader (tilnærming som tar hensyn til breddegrad)
+    const dx = (radiusKm / 111.32) * Math.cos(angle) / Math.cos((center[1] * Math.PI) / 180);
+    const dy = (radiusKm / 110.574) * Math.sin(angle);
+    coords.push([center[0] + dx, center[1] + dy]);
+  }
+  coords.push(coords[0]); // Lukk sirkelen
+  return {
+    type: "Feature",
+    geometry: {
+      type: "Polygon",
+      coordinates: [coords],
+    },
+  };
+}
+
+/**
+ * Hovedfunksjon for klikk-basert romlig spørring
+ * Kaller Supabase RPC-funksjonen nearby_places med ST_DWithin
+ * @param {number} lng - Lengdegrad der brukeren klikket
+ * @param {number} lat - Breddegrad der brukeren klikket
+ * @param {number} radiusM - Søkeradius i meter
+ */
+async function queryNearbyPlaces(lng, lat, radiusM) {
+  const resultInfo = document.getElementById("clickResultInfo");
+  resultInfo.textContent = "Søker...";
+  resultInfo.className = "click-result-info loading";
+
+  // Kaller Supabase RPC-funksjonen som bruker PostGIS ST_DWithin
+  // Denne funksjonen må opprettes i Supabase SQL Editor (se README/dokumentasjon)
+  const { data, error } = await supabaseClient.rpc("nearby_places", {
+    lng: lng,
+    lat: lat,
+    radius_m: radiusM,
+  });
+
+  if (error) {
+    console.error("Supabase RPC error:", error);
+    resultInfo.textContent = "Feil ved spørring: " + error.message;
+    resultInfo.className = "click-result-info no-results";
+    return;
+  }
+
+  // Konverterer resultatene til GeoJSON FeatureCollection
+  const features = [];
+  for (let i = 0; i < data.length; i++) {
+    const row = data[i];
+    features.push({
+      type: "Feature",
+      geometry: typeof row.geometry === "string" ? JSON.parse(row.geometry) : row.geometry,
+      properties: {
+        id: row.id,
+        name: row.name,
+        category: row.category,
+      },
+    });
+  }
+
+  const resultGeoJSON = {
+    type: "FeatureCollection",
+    features: features,
+  };
+
+  // Oppdater eller opprett resultatlaget på kartet
+  if (map.getSource("nearby-results-source")) {
+    map.getSource("nearby-results-source").setData(resultGeoJSON);
+  } else {
+    map.addSource("nearby-results-source", {
+      type: "geojson",
+      data: resultGeoJSON,
+    });
+
+    // Lag for uthevede resultat-sirkler (større, lysere enn vanlige)
+    map.addLayer({
+      id: "nearby-results-layer",
+      type: "circle",
+      source: "nearby-results-source",
+      paint: {
+        "circle-radius": 10,
+        "circle-color": "#ff3d00",
+        "circle-opacity": 0.8,
+        "circle-stroke-width": 2,
+        "circle-stroke-color": "#ffffff",
+      },
+    });
+
+    // Popup ved klikk på et resultat
+    map.on("click", "nearby-results-layer", (e) => {
+      const props = e.features[0].properties;
+      new maplibregl.Popup()
+        .setLngLat(e.lngLat)
+        .setHTML(
+          `<b>Nærliggende sted</b><br>
+           ${props.name ? props.name : "Ukjent"}<br>
+           Kategori: ${props.category ? props.category : "N/A"}<br>
+           ID: ${props.id ? props.id : "N/A"}`
+        )
+        .addTo(map);
+    });
+
+    // Endre musepeker ved hover over resultater
+    map.on("mouseenter", "nearby-results-layer", () => {
+      map.getCanvas().style.cursor = "pointer";
+    });
+    map.on("mouseleave", "nearby-results-layer", () => {
+      map.getCanvas().style.cursor = "";
+    });
+  }
+
+  // Oppdater resultat-info i kontrollpanelet
+  if (features.length > 0) {
+    resultInfo.textContent = `Fant ${features.length} sted(er) innenfor ${radiusM} m`;
+    resultInfo.className = "click-result-info has-results";
+  } else {
+    resultInfo.textContent = `Ingen steder funnet innenfor ${radiusM} m`;
+    resultInfo.className = "click-result-info no-results";
+  }
+}
+
+// Oppdater radius-etikett når slideren endres
+document.getElementById("clickRadiusSlider").addEventListener("input", (e) => {
+  const val = e.target.value;
+  document.getElementById("clickRadiusLabel").innerHTML =
+    `Søkeradius: <strong>${val} m</strong>`;
+});
+
+// Hovedklikk-handler for kartet
+map.on("click", (e) => {
+  // Ikke kjør spørringen dersom brukeren klikket på et eksisterende lag (popup-håndtert separat)
+  const nearbyFeatures = map.queryRenderedFeatures(e.point, {
+    layers: ["static-layer", "supabase-layer", "nearby-results-layer"].filter(
+      (id) => map.getLayer(id)
+    ),
+  });
+  if (nearbyFeatures.length > 0) return;
+
+  const lng = e.lngLat.lng;
+  const lat = e.lngLat.lat;
+  const radiusM = parseInt(document.getElementById("clickRadiusSlider").value);
+
+  // 1. Fjern gammel markør og sett ny
+  if (clickMarker) clickMarker.remove();
+  const markerEl = document.createElement("div");
+  markerEl.className = "click-marker";
+  clickMarker = new maplibregl.Marker({ element: markerEl })
+    .setLngLat([lng, lat])
+    .addTo(map);
+
+  // 2. Tegn radius-sirkel
+  const circleGeoJSON = createCircleGeoJSON([lng, lat], radiusM / 1000);
+  if (map.getSource("click-radius-source")) {
+    map.getSource("click-radius-source").setData(circleGeoJSON);
+  } else {
+    map.addSource("click-radius-source", {
+      type: "geojson",
+      data: circleGeoJSON,
+    });
+    map.addLayer({
+      id: "click-radius-layer",
+      type: "fill",
+      source: "click-radius-source",
+      paint: {
+        "fill-color": "#ff3d00",
+        "fill-opacity": 0.1,
+      },
+    });
+    map.addLayer({
+      id: "click-radius-outline",
+      type: "line",
+      source: "click-radius-source",
+      paint: {
+        "line-color": "#ff3d00",
+        "line-width": 2,
+        "line-dasharray": [3, 2],
+      },
+    });
+  }
+
+  // 3. Utfør den dynamiske SQL-spørringen via Supabase RPC
+  queryNearbyPlaces(lng, lat, radiusM);
+});
+
